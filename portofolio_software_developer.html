@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafsha | Siswa SMA Wa Idza Sami'u & Pengkaji Sejarah Jawa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Utility Classes */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Grid Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-violet-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-landmark text-base"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">Rafsha<span class="text-indigo-400">.sejarah</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#tentang" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Tentang</a>
+                    <a href="#keahlian" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Bidang Kajian</a>
+                    <a href="#proyek" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Karya & Kajian</a>
+                    <a href="#galeri-foto" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Galeri</a>
+                    <a href="#pendidikan" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Linimasa</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium transition-all shadow-lg shadow-amber-600/25 hover:shadow-amber-500/40">
+                        Hubungi Saya
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60">Tentang Saya</a>
+            <a href="#keahlian" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60">Bidang Kajian Sejarah Jawa</a>
+            <a href="#proyek" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60">Karya & Kajian Sejarah Jawa</a>
+            <a href="#galeri-foto" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60">Galeri Foto & Video</a>
+            <a href="#pendidikan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60">Linimasa Belajar</a>
+            <a href="#kontak" class="mobile-nav-link block px-4 py-3 mt-2 rounded-xl text-center font-medium bg-amber-600 text-white">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 bg-grid z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Intro -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-xs sm:text-sm font-mono text-amber-400 shadow-inner">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                        </span>
+                        Siswa SMA Wa Idza Sami'u • Bulu, Nogosari, Boyolali
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+                        Halo, Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-300 to-cyan-400">Rafsha</span>
+                    </h1>
+
+                    <div class="font-mono text-lg sm:text-xl text-slate-300 flex flex-wrap items-center gap-2">
+                        <span class="text-amber-400">&gt;</span>
+                        <span>Peneliti Muda & Penggiat</span>
+                        <span class="text-slate-600">|</span>
+                        <span id="typewriter-text" class="text-amber-300 font-semibold">Sejarah Jawa</span>
+                        <span class="w-2 h-5 bg-amber-400 animate-pulse inline-block"></span>
+                    </div>
+
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Saya adalah seorang siswa di <strong class="text-slate-200">SMA Wa Idza Sami'u</strong> dari daerah <strong class="text-slate-200">Bulu, Nogosari, Boyolali</strong> yang memiliki ketertarikan mendalam pada <strong class="text-amber-300">Sejarah Jawa</strong>—mulai dari peradaban Mataram Kuno, Kesultanan Mataram Islam, aksara dan sastra babad, hingga jejak sejarah lokal Boyolali.
+                    </p>
+
+                    <!-- Role Pills -->
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
+                            <i class="fa-solid fa-graduation-cap text-indigo-400 mr-1.5"></i>SMA Wa Idza Sami'u
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-amber-300">
+                            <i class="fa-solid fa-landmark text-amber-400 mr-1.5"></i>Kajian Sejarah Jawa
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
+                            <i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>Bulu, Nogosari, Boyolali
+                        </span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#proyek" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-indigo-600 hover:from-amber-500 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-amber-600/25 hover:shadow-amber-500/40 transition-all flex items-center gap-2.5">
+                            <span>Lihat Karya & Kajian</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#galeri-foto" class="px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 text-slate-200 font-semibold transition-all flex items-center gap-2.5">
+                            <i class="fa-regular fa-images text-amber-400"></i>
+                            <span>Galeri Sejarah</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Archive Window -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md animate-float">
+                        <!-- Terminal Header -->
+                        <div class="px-4 py-3 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-500">arsip_sejarah_jawa.json</span>
+                            <button onclick="copyCodeSnippet()" title="Salin Arsip" class="text-xs font-mono text-slate-400 hover:text-white transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        <!-- Code Content -->
+                        <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                            <pre id="hero-code"><code class="text-slate-300">{
+  <span class="text-amber-400">"penulis"</span>: <span class="text-emerald-400">"Rafsha"</span>,
+  <span class="text-amber-400">"sekolah"</span>: <span class="text-emerald-400">"SMA Wa Idza Sami'u"</span>,
+  <span class="text-amber-400">"asal"</span>: <span class="text-emerald-400">"Bulu, Nogosari, Boyolali"</span>,
+  <span class="text-amber-400">"fokus_kajian"</span>: [
+    <span class="text-cyan-300">"Sejarah Kerajaan Mataram & Majapahit"</span>,
+    <span class="text-cyan-300">"Babad Tanah Jawi & Aksara Jawa"</span>,
+    <span class="text-cyan-300">"Jejak Sejarah Boyolali & Solo Raya"</span>
+  ],
+  <span class="text-amber-400">"falsafah"</span>: <span class="text-emerald-400">"Jas Merah — Nguri-uri Budaya Jawi"</span>
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TENTANG SAYA (ABOUT ME) -->
+    <section id="tentang" class="py-24 relative z-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-amber-400 text-sm font-semibold">01.</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Tentang Saya</h2>
+                    <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                </div>
+                <p class="text-slate-400 max-w-2xl mb-12">Mengenal ketertarikan saya pada sejarah peradaban Jawa, nilai-nilai luhur nusantara, serta pelestarian warisan budaya lokal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                <!-- Profile Card / Visual with Borobudur Heritage Banner -->
+                <div class="lg:col-span-5">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-indigo-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                        <div class="relative rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                            <div class="h-36 w-full overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80" alt="Candi Borobudur Jawa Tengah" onerror="this.src='https://placehold.co/900x300/1e293b/fbbf24?text=Warisan+Sejarah+Jawa'" class="w-full h-full object-cover opacity-80">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                            </div>
+                            <div class="p-6 sm:p-8 -mt-12 relative">
+                                <div class="flex items-center gap-4 mb-6">
+                                    <img src="https://placehold.co/160x160/1e293b/fbbf24?text=RF" alt="Foto Profil Rafsha" onerror="this.src='https://placehold.co/160x160/0f172a/ffffff?text=RF'" class="w-20 h-20 rounded-2xl object-cover border-2 border-amber-500/60 shadow-lg">
+                                    <div>
+                                        <h3 class="text-xl font-bold text-white">Rafsha</h3>
+                                        <p class="text-sm text-amber-400 font-mono">Siswa SMA & Pegiat Sejarah Jawa</p>
+                                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1.5 text-indigo-400"></i>Bulu, Nogosari, Boyolali</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3 text-sm text-slate-300 border-t border-slate-800 pt-5">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Sekolah</span>
+                                        <span class="font-medium text-white">SMA Wa Idza Sami'u</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Domisili</span>
+                                        <span class="font-medium text-white">Bulu, Nogosari, Boyolali</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Fokus Kajian</span>
+                                        <span class="font-medium text-amber-300">Sejarah Jawa & Budaya</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biography & Stats -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Halo! Saya <strong class="text-white">Rafsha</strong>, seorang pelajar di <strong class="text-white">SMA Wa Idza Sami'u</strong> yang berasal dari <strong class="text-white">Bulu, Nogosari, Kabupaten Boyolali, Jawa Tengah</strong>. Berada di jantung wilayah Solo Raya yang kaya akan peninggalan sejarah membuat saya sangat mengagumi perjalanan panjang peradaban <strong class="text-amber-300">Sejarah Jawa</strong>.
+                    </p>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Di sela-sela aktivitas belajar di sekolah, saya gemar membaca kronik babad, mempelajari transisi kerajaan Hindu-Buddha ke Kesultanan Mataram Islam, serta mendokumentasikan arsip visual situs bersejarah di Boyolali dan sekitarnya ke dalam portofolio digital ini.
+                    </p>
+    <!-- 4. KARYA & KAJIAN SEJARAH JAWA (FEATURED HISTORICAL STUDIES WITH GALLERY) -->
+    <section id="proyek" class="py-24 relative z-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="font-mono text-amber-400 text-sm font-semibold">03.</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">Karya & Kajian Sejarah Jawa</h2>
+                        <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4 hidden sm:block"></div>
+                    </div>
+                    <p class="text-slate-400 max-w-2xl">
+                        Kumpulan tulisan, infografis linimasa, dan dokumentasi visual seputar perjalanan peradaban Tanah Jawa—dilengkapi galeri ilustrasi sejarah pada setiap kajian.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-amber-600 text-white transition-all shadow-lg shadow-amber-600/20">
+                        Semua Kajian
+                    </button>
+                    <button data-filter="kerajaan" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                        Kerajaan Jawa
+                    </button>
+                    <button data-filter="lokal" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                        Sejarah Lokal Boyolali
+                    </button>
+                    <button data-filter="budaya" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                        Budaya & Aksara
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects / Studies Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <!-- Project cards with multi-image strips will be dynamically rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4B. GALERI FOTO & VIDEO DOKUMENTER SEJARAH JAWA -->
+    <section id="galeri-foto" class="py-24 relative z-10 bg-slate-900/30 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-amber-400 text-sm font-semibold">04.</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Galeri Visual & Video Sejarah Jawa</h2>
+                    <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                </div>
+                <p class="text-slate-400 max-w-2xl">Dokumentasi visual situs cagar budaya Jawa Tengah, peninggalan keraton, dan video dokumenter warisan Nusantara.</p>
+            </div>
+
+            <!-- Photo Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 reveal" id="photo-gallery-grid">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Video Player Section -->
+            <div id="galeri-video" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 reveal">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono text-amber-400 uppercase tracking-wider">Arsip Audio-Visual</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1" id="active-video-title">Jejak Kemegahan Candi Borobudur & Mataram Kuno</h3>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
+                        <i class="fa-solid fa-film mr-1.5"></i>Dokumenter Sejarah
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8">
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video relative">
+                            <video id="history-video-player" controls poster="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover">
+                                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+                                Browser Anda tidak mendukung pemutar video HTML5.
+                            </video>
+                        </div>
+                        <p id="active-video-desc" class="text-sm text-slate-400 mt-3 leading-relaxed">
+                            Eksplorasi arsitektur batu andesit dan relief cerita kehidupan masyarakat Jawa kuno pada masa Dinasti Syailendra di Jawa Tengah.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-3" id="video-playlist">
+                        <!-- Playlist items rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BIDANG KAJIAN SEJARAH JAWA -->
+    <section id="keahlian" class="py-24 relative z-10 bg-slate-900/30 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-amber-400 text-sm font-semibold">02.</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Bidang Kajian Sejarah Jawa</h2>
+                    <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                </div>
+                <p class="text-slate-400 max-w-2xl mb-12">Topik utama dalam sejarah dan kebudayaan Jawa yang saya pelajari, rangkum, dan dokumentasikan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Category 1: Kerajaan & Dinasti Jawa -->
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-7 hover:border-amber-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Kerajaan Klasik & Mataram</h3>
+                    <p class="text-sm text-slate-400 mb-6">Menelusuri sejarah berdirinya kerajaan-kerajaan besar di tanah Jawa serta dinamika politik dan peradabannya.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-gopuram text-amber-400 text-base"></i> Mataram Kuno & Syailendra
+                            </span>
+                            <span class="text-xs font-mono text-amber-400">Abad 8–10</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-chess-rook text-orange-400 text-base"></i> Singhasari & Majapahit
+                            </span>
+                            <span class="text-xs font-mono text-amber-400">Abad 13–15</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-mosque text-emerald-400 text-base"></i> Kesultanan Demak & Pajang
+                            </span>
+                            <span class="text-xs font-mono text-amber-400">Abad 15–16</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-landmark text-cyan-400 text-base"></i> Mataram Islam & Perjanjian Giyanti
+                            </span>
+                            <span class="text-xs font-mono text-amber-400">1586–1755</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Budaya, Aksara & Sastra -->
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-7 hover:border-cyan-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Budaya, Aksara & Sastra</h3>
+                    <p class="text-sm text-slate-400 mb-6">Mempelajari warisan intelektual, kesenian tradisional, dan sistem penulisan masyarakat Jawa.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-feather-pointed text-cyan-400 text-base"></i> Aksara Jawa (Hanacaraka)
+                            </span>
+                            <span class="text-xs font-mono text-cyan-400">Aktif</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-book-open text-indigo-400 text-base"></i> Babad Tanah Jawi & Serat
+                            </span>
+                            <span class="text-xs font-mono text-cyan-400">Kajian</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-masks-theater text-amber-400 text-base"></i> Wayang Kulit & Gamelan
+                            </span>
+                            <span class="text-xs font-mono text-cyan-400">Budaya</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-calendar-days text-emerald-400 text-base"></i> Penanggalan Sultan Agung
+                            </span>
+                            <span class="text-xs font-mono text-cyan-400">Sistem Kala</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Sejarah Lokal Boyolali & Solo Raya -->
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-7 hover:border-emerald-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Sejarah Lokal Boyolali</h3>
+                    <p class="text-sm text-slate-400 mb-6">Menggali kisah sejarah daerah asal saya di Boyolali dan keterkaitannya dengan Keraton Kasunanan Surakarta.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-mountain text-emerald-400 text-base"></i> Legenda Ki Ageng Pandanaran
+                            </span>
+                            <span class="text-xs font-mono text-emerald-400">Asal-Usul</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-compass text-amber-400 text-base"></i> Wilayah Nogosari & Sekitarnya
+                            </span>
+                            <span class="text-xs font-mono text-emerald-400">Lokal</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-building-columns text-cyan-400 text-base"></i> Keraton Surakarta Hadiningrat
+                            </span>
+                            <span class="text-xs font-mono text-emerald-400">Solo Raya</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                                <i class="fa-solid fa-flag text-rose-400 text-base"></i> Perjuangan Kemerdekaan di Boyolali
+                            </span>
+                            <span class="text-xs font-mono text-emerald-400">1945–1949</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KARYA & KAJIAN SEJARAH JAWA -->
+    <section id="proyek" class="py-24 relative z-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="font-mono text-amber-400 text-sm font-semibold">03.</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">Karya & Kajian Sejarah Jawa</h2>
+                        <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                    </div>
+                    <p class="text-slate-400 max-w-2xl">Kumpulan tulisan, ringkasan materi, dan dokumentasi Sejarah Jawa yang saya susun sebagai siswa SMA Wa Idza Sami'u.</p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-amber-600 text-white transition-all">
+                        Semua
+                    </button>
+                    <button data-filter="kerajaan" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                        Kerajaan Jawa
+                    </button>
+                    <button data-filter="lokal" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                        Sejarah Lokal
+                    </button>
+                    <button data-filter="budaya" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                        Budaya & Aksara
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <!-- Project cards will be dynamically rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERI VISUAL & DOKUMENTASI SEJARAH JAWA (BARU) -->
+    <section id="galeri-foto" class="py-24 relative z-10 bg-slate-900/30 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="font-mono text-amber-400 text-sm font-semibold">04.</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">Galeri Visual & Dokumentasi Sejarah</h2>
+                        <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                    </div>
+                    <p class="text-slate-400 max-w-2xl">Dokumentasi visual situs bersejarah, peninggalan kerajaan, warisan budaya Jawa, dan lanskap Boyolali. Klik gambar untuk memperbesar.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-amber-300">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    <span>Klik Foto untuk Mode Layar Penuh</span>
+                </div>
+            </div>
+
+            <!-- Photo Gallery Grid -->
+            <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GALERI VIDEO & DOKUMENTER SEJARAH JAWA (BARU) -->
+    <section id="galeri-video" class="py-24 relative z-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-amber-400 text-sm font-semibold">05.</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Galeri Video & Dokumenter Sejarah</h2>
+                    <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                </div>
+                <p class="text-slate-400 max-w-2xl mb-12">Tonton langsung tayangan visual dan dokumenter edukasi seputar warisan candi Jawa, sejarah Mataram, serta budaya Keraton Jawa.</p>
+            </div>
+
+            <!-- Interactive Video Player + Playlist Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                <!-- Main Video Player (Left 8 cols) -->
+                <div class="lg:col-span-8 rounded-2xl bg-slate-900/90 border border-slate-800 overflow-hidden shadow-2xl">
+                    <div class="relative aspect-video bg-slate-950 overflow-hidden">
+                        <video id="main-history-video" controls playsinline preload="metadata"
+                               poster="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Borobudur-Nothwest-view.jpg/1280px-Borobudur-Nothwest-view.jpg"
+                               class="w-full h-full object-cover">
+                            <source id="main-video-source" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Borobudur_Temple_Compounds.webm/Borobudur_Temple_Compounds.webm.480p.vp9.webm" type="video/webm">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                    </div>
+                    <div class="p-6 sm:p-7 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="video-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs">
+                                <i class="fa-solid fa-film"></i> Dokumenter Candi & Peradaban
+                            </span>
+                            <span id="video-duration" class="text-xs font-mono text-slate-400">
+                                <i class="fa-regular fa-clock mr-1"></i> Arsip Wikimedia Commons
+                            </span>
+                        </div>
+                        <h3 id="video-title" class="text-xl sm:text-2xl font-bold text-white">
+                            Kemegahan Candi Borobudur — Peninggalan Dinasti Syailendra
+                        </h3>
+                        <p id="video-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Rekaman visual kawasan Candi Borobudur di Jawa Tengah yang dibangun pada abad ke-8 hingga ke-9 Masehi pada masa pemerintahan Wangsa Syailendra (Kerajaan Mataram Kuno).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Video Playlist Selector (Right 4 cols) -->
+                <div class="lg:col-span-4 rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-list-ul text-amber-400"></i> Daftar Putar Sejarah
+                        </h3>
+                        <span class="text-xs font-mono text-slate-400" id="playlist-count">3 Video</span>
+                    </div>
+
+                    <div id="video-playlist" class="space-y-3">
+                        <!-- Playlist items rendered via JS -->
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs text-slate-400 leading-relaxed">
+                        <i class="fa-solid fa-circle-info text-amber-400 mr-1.5"></i>
+                        Klik salah satu judul di daftar putar untuk mengganti tayangan video dokumenter sejarah Jawa secara langsung.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PENDIDIKAN & PERJALANAN BELAJAR -->
+    <section id="pendidikan" class="py-24 relative z-10 bg-slate-900/30 border-t border-slate-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-amber-400 text-sm font-semibold">06.</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Pendidikan & Perjalanan Belajar</h2>
+                    <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                </div>
+                <p class="text-slate-400 mb-14">Latar belakang pendidikan formal saya di Boyolali serta perjalanan mendalami Sejarah Jawa.</p>
+            </div>
+
+            <!-- Vertical Timeline -->
+            <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-12 reveal">
+                <!-- Item 1 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-slate-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-7 hover:border-amber-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Siswa Aktif — SMA Wa Idza Sami'u</h3>
+                                <p class="text-amber-400 font-medium text-sm">Bulu, Nogosari, Kabupaten Boyolali, Jawa Tengah</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 font-mono text-xs self-start">
+                                Sekarang
+                            </span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 list-disc list-inside marker:text-amber-400 leading-relaxed">
+                            <li>Menempuh pendidikan menengah atas di <strong>SMA Wa Idza Sami'u</strong>, Bulu, Nogosari, Boyolali dengan minat khusus pada mata pelajaran Sejarah dan Kebudayaan Jawa.</li>
+                            <li>Aktif menyusun ringkasan materi sejarah kerajaan Nusantara, Perjanjian Giyanti, hingga sejarah lokal Boyolali untuk bahan belajar bersama teman sekelas.</li>
+                            <li>Melestarikan kemampuan membaca dan menulis <strong>Aksara Jawa (Hanacaraka)</strong> serta memahami unggah-ungguh basa Jawi.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-7 hover:border-cyan-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Kajian Mandiri Sejarah Mataram & Solo Raya</h3>
+                                <p class="text-cyan-400 font-medium text-sm">Studi Literatur & Dokumentasi Budaya Lokal</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs self-start">
+                                2025 – Sekarang
+                            </span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 list-disc list-inside marker:text-cyan-400 leading-relaxed">
+                            <li>Membaca dan merangkum kisah dari <strong>Babad Tanah Jawi</strong>, sejarah Kesultanan Mataram Islam, serta berdirinya Keraton Kasunanan Surakarta Hadiningrat.</li>
+                            <li>Menggali sejarah lokal di wilayah Nogosari dan Kabupaten Boyolali agar mudah dipahami oleh generasi pelajar masa kini.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-7 hover:border-emerald-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Awal Ketertarikan pada Sejarah & Budaya Jawa</h3>
+                                <p class="text-emerald-400 font-medium text-sm">Pengenalan Kisah Wayang, Candi & Babad Nusantara</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs self-start">
+                                2023 – 2024
+                            </span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 list-disc list-inside marker:text-emerald-400 leading-relaxed">
+                            <li>Mulai mendalami kisah epik pewayangan Jawa, sejarah peninggalan candi-candi di Jawa Tengah, serta nilai filosofi masyarakat Jawa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. KONTAK (CONTACT) -->
+    <section id="kontak" class="py-24 relative z-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-amber-400 text-sm font-semibold">07.</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Mari Berdiskusi Sejarah Jawa</h2>
+                    <div class="h-px bg-slate-800 flex-grow max-w-xs ml-4"></div>
+                </div>
+                <p class="text-slate-400 max-w-2xl mb-12">Ingin bertukar pikiran seputar Sejarah Jawa, budaya lokal Boyolali, atau diskusi tugas sekolah? Jangan ragu untuk menghubungi saya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 reveal">
+                <!-- Left: Social & Direct Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-7 space-y-6">
+                        <h3 class="text-xl font-bold text-white">Informasi Kontak</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Saya terbuka untuk diskusi sejarah, pertukaran referensi bacaan babad & budaya Jawa, maupun kolaborasi kegiatan literasi pelajar.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+                                    <i class="fa-solid fa-location-dot text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Domisili & Sekolah</div>
+                                    <div class="text-sm font-medium text-white">SMA Wa Idza Sami'u — Bulu, Nogosari, Boyolali</div>
+                                </div>
+                            </div>
+
+                            <a href="mailto:halo@rafsha.dev" class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-amber-500/50 transition-all group">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+    <!-- INTERACTIVE HISTORICAL STUDY MODAL WITH MULTI-IMAGE GALLERY -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md">
+        <div id="modal-backdrop" class="absolute inset-0"></div>
+        <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl z-10 p-6 sm:p-8 space-y-6">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-category" class="inline-block px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-mono text-xs font-semibold">
+                            Sejarah Jawa
+                        </span>
+                        <span id="modal-era" class="inline-block px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs">
+                            Periode Historis
+                        </span>
+                    </div>
+                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white">Judul Kajian Sejarah</h3>
+                </div>
+                <button id="close-modal-btn" aria-label="Tutup Modal" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Interactive Image Viewer & Thumbnails -->
+            <div class="space-y-3">
+                <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 relative group">
+                    <img id="modal-image" src="" alt="Dokumentasi Sejarah Jawa" onerror="this.src='https://placehold.co/900x500/0f172a/fbbf24?text=Dokumentasi+Sejarah+Jawa'" class="w-full h-64 sm:h-80 object-cover transition-all duration-300">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4">
+                        <p id="modal-image-caption" class="text-xs sm:text-sm text-amber-200 font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-camera-retro text-amber-400"></i>
+                            <span>Keterangan foto dokumentasi sejarah</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thumbnail Strip for Switching Images in Modal -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono text-slate-400"><i class="fa-regular fa-images text-amber-400 mr-1.5"></i>Galeri Ilustrasi Kajian (Klik gambar untuk memperbesar)</span>
+                        <span id="modal-gallery-counter" class="text-xs font-mono text-amber-400">1 / 3 Foto</span>
+                    </div>
+                    <div id="modal-thumbnails" class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                        <!-- Thumbnails injected dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study Details -->
+            <div class="space-y-5 text-sm sm:text-base">
+                <div>
+                    <h4 class="font-bold text-white mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll text-amber-400"></i> Latar Belakang Sejarah
+                    </h4>
+                    <p id="modal-problem" class="text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-landmark text-cyan-400"></i> Pokok Pembahasan & Analisis
+                    </h4>
+                    <p id="modal-solution" class="text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                    <h4 class="font-bold text-amber-300 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-400"></i> Nilai Historis & Relevansi Masa Kini
+                    </h4>
+                    <p id="modal-impact" class="text-amber-100/90 text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Historical Topics Tags -->
+                <div>
+                    <h4 class="font-bold text-white mb-2.5 text-sm">Topik & Kata Kunci Sejarah:</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition-colors">
+                    Tutup Kajian
+                </button>
+                <a id="modal-demo-link" href="#galeri-foto" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium transition-colors flex items-center gap-2">
+                    <i class="fa-regular fa-images"></i> Lihat Galeri Lengkap
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR PHOTO GALLERY -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg">
+        <div class="relative max-w-4xl w-full rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden shadow-2xl">
+            <button id="close-lightbox-btn" aria-label="Tutup Lightbox" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-white flex items-center justify-center border border-slate-700">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview Foto Sejarah" class="w-full max-h-[75vh] object-contain bg-slate-950">
+            <div class="p-5 bg-slate-900 border-t border-slate-800">
+                <h4 id="lightbox-title" class="text-lg font-bold text-white"></h4>
+                <p id="lightbox-desc" class="text-sm text-slate-400 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-xl flex items-center gap-2.5">
+        <i class="fa-solid fa-check text-emerald-400"></i>
+        <span id="toast-message">Berhasil disalin!</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // 1. Data Karya & Kajian Sejarah Jawa Rafsha (Dilengkapi Galeri Multi-Gambar)
+        const projectsData = [
+            {
+                id: 1,
+                title: "Kesultanan Mataram Islam & Perjanjian Giyanti 1755",
+                category: "kerajaan",
+                categoryLabel: "Kerajaan Jawa",
+                era: "Abad ke-16 – 1755 M",
+                shortDesc: "Kajian sejarah dinamika politik Kesultanan Mataram Islam dari masa Panembahan Senopati dan Sultan Agung hingga terbelahnya Mataram menjadi Kasunanan Surakarta dan Kasultanan Yogyakarta.",
+                image: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80",
+                        caption: "Arsitektur tradisional Keraton Jawa sebagai pusat kebudayaan pasca-Mataram Islam"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=900&q=80",
+                        caption: "Kompleks gerbang dan pelataran bersejarah warisan kerajaan di tanah Jawa"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=900&q=80",
+                        caption: "Seni pertunjukan Wayang Kulit yang berkembang pesat di lingkungan keraton Jawa"
+                    }
+                ],
+                tags: ["Mataram Islam", "Sultan Agung", "Perjanjian Giyanti", "Kasunanan Surakarta"],
+                problem: "Konflik suksesi internal di lingkungan keraton Mataram serta campur tangan VOC memicu perang saudara berkepanjangan pada pertengahan abad ke-18 yang melemahkan kedaulatan kerajaan.",
+                solution: "Menyusun ringkasan kronologis dan peta silsilah raja-raja Mataram hingga penandatanganan Perjanjian Giyanti tanggal 13 Februari 1755 yang melahirkan Catur Sagotra di Jawa Tengah.",
+                impact: "Memberikan pemahaman runtut bagi pelajar tentang akar sejarah berdirinya Keraton Kasunanan Surakarta Hadiningrat dan Kasultanan Ngayogyakarta Hadiningrat.",
+                demoUrl: "#galeri-foto"
+            },
+            {
+                id: 2,
+                title: "Jejak Sejarah Lokal Boyolali, Nogosari & Lereng Merapi-Merbabu",
+                category: "lokal",
+                categoryLabel: "Sejarah Lokal Boyolali",
+                era: "Era Ki Ageng Pandanaran – Kini",
+                shortDesc: "Penelusuran asal-usul penamaan Boyolali dari kisah Ki Ageng Pandanaran serta perkembangan wilayah agraris Nogosari yang berbatasan langsung dengan pusat sejarah Solo Raya.",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+                        caption: "Panorama alam pegunungan Merbabu dan Merapi yang menaungi wilayah Boyolali"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+                        caption: "Hamparan lahan agraris dan pedesaan di kawasan Nogosari, Kabupaten Boyolali"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+                        caption: "Jejak jalur budaya klasik yang menghubungkan wilayah pedalaman Jawa Tengah"
+                    }
+                ],
+                tags: ["Sejarah Boyolali", "Ki Ageng Pandanaran", "Nogosari", "Bulu Boyolali"],
+                problem: "Banyak generasi muda di tingkat SMA belum mengenal secara mendalam cerita sejarah di balik nama daerah tempat tinggal mereka sendiri di Boyolali dan Nogosari.",
+                solution: "Mengumpulkan catatan sejarah lokal mengenai perjalanan spiritual Ki Ageng Pandanaran ('Baya wis lali') serta peran strategis wilayah Nogosari sebagai penyangga pangan dan budaya.",
+                impact: "Menumbuhkan rasa bangga dan kepedulian siswa SMA Wa Idza Sami'u terhadap pelestarian sejarah dan kearifan lokal Bulu, Nogosari, Boyolali.",
+                demoUrl: "#galeri-foto"
+            },
+            {
+                id: 3,
+                title: "Aksara Hanacaraka & Sastra Babad Tanah Jawi",
+                category: "budaya",
+                categoryLabel: "Budaya & Aksara",
+                era: "Tradisi Sastra Klasik Jawa",
+                shortDesc: "Kajian filosofi legenda Aji Saka di balik urutan 20 aksara dasar Carakan serta peran karya sastra Babad Tanah Jawi sebagai sumber historiografi tradisional.",
+                image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+                        caption: "Ilustrasi penulisan manuskrip dan naskah kuno beraksara Jawa"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80",
+                        caption: "Koleksi arsip literatur sejarah dan serat-serat klasik peradaban Nusantara"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=900&q=80",
+                        caption: "Wayang purwa sebagai media penyampaian nilai sastra dan filosofi Jawa"
+                    }
+                ],
+                tags: ["Aksara Jawa", "Hanacaraka", "Babad Tanah Jawi", "Filosofi Aji Saka"],
+                problem: "Minat baca terhadap naskah beraksara Jawa dan pemahaman makna filosofis di balik pangram Hanacaraka kian menurun di kalangan pelajar masa kini.",
+                solution: "Membuat panduan ringkas pengenalan pasangan, sandhangan, serta membedah makna kesetiaan dalam bait 'Hana caraka, data sawala, padha jayanya, maga bathanga'.",
+                impact: "Mempermudah teman-teman pelajar membaca kembali aksara Jawa serta memahami cara pandang masyarakat Jawa dalam menulis sejarahnya.",
+                demoUrl: "#galeri-foto"
+            },
+            {
+                id: 4,
+                title: "Peradaban Mataram Kuno: Candi Borobudur & Prambanan",
+                category: "kerajaan",
+                categoryLabel: "Kerajaan Jawa",
+                era: "Abad ke-8 – ke-10 M",
+                shortDesc: "Studi komparatif kejayaan arsitektur batu dan toleransi antarumat beragama pada masa Dinasti Syailendra dan Dinasti Sanjaya di bumi Jawa Tengah.",
+                image: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
+                        caption: "Stupa utama Candi Borobudur sebagai mahakarya Dinasti Syailendra abad ke-8"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?auto=format&fit=crop&w=900&q=80",
+                        caption: "Kemegahan menara Candi Prambanan peninggalan Dinasti Sanjaya"
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=900&q=80",
+                        caption: "Detail pahatan relief batu andesit yang merekam kehidupan masyarakat Jawa Kuno"
+                    }
+                ],
+                tags: ["Mataram Kuno", "Candi Borobudur", "Candi Prambanan", "Syailendra & Sanjaya"],
+                problem: "Sering kali situs candi hanya dipandang sebagai destinasi wisata tanpa memahami konteks rekayasa arsitektur dan harmoni sosial masyarakat Jawa Kuno di baliknya.",
+                solution: "Mengkaji fungsi struktur candi, pembacaan relief Karmawibhangga dan Ramayana, serta hubungan pernikahan politik Rakai Pikatan dan Pramodhawardhani.",
+                impact: "Menunjukkan bahwa peradaban Jawa sejak abad ke-8 telah memiliki sistem tata kelola, seni pahat, dan nilai toleransi yang sangat maju.",
+                demoUrl: "#galeri-foto"
+            }
+        ];
+
+        // Data Galeri Foto Sejarah Jawa
+        const photoGalleryData = [
+            {
+                title: "Candi Borobudur, Magelang",
+                category: "Mataram Kuno • Abad ke-8",
+                url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
+                desc: "Monumen Buddha terbesar di dunia yang dibangun oleh Dinasti Syailendra dengan ribuan panel relief sejarah masyarakat Jawa."
+            },
+            {
+                title: "Kompleks Candi Prambanan",
+                category: "Dinasti Sanjaya • Abad ke-9",
+                url: "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?auto=format&fit=crop&w=900&q=80",
+                desc: "Candi Hindu Trimurti termegah di Indonesia yang mencerminkan ketinggian seni arsitektur batu di dataran Prambanan."
+            },
+            {
+                title: "Arsitektur Keraton & Budaya Jawa",
+                category: "Warisan Mataram Islam",
+                url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80",
+                desc: "Tata ruang dan filosofi bangunan keraton di Solo Raya yang melestarikan adat istiadat luhur Jawa."
+            },
+            {
+                title: "Lanskap Merbabu & Merapi, Boyolali",
+                category: "Geografi Historis Boyolali",
+                url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+                desc: "Kawasan pegunungan subur di Kabupaten Boyolali yang menjadi latar sejarah perjalanan Ki Ageng Pandanaran."
+            },
+            {
+                title: "Seni Pertunjukan Wayang Kulit",
+                category: "Sastra & Filsafat Jawa",
+                url: "https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=900&q=80",
+                desc: "Warisan budaya takbenda dunia yang digunakan para wali dan pujangga Jawa untuk menyebarkan nilai moral."
+            },
+            {
+                title: "Naskah & Manuskrip Babad Jawa",
+                category: "Historiografi Tradisional",
+                url: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+                desc: "Tradisi tulis-menulis serat dan babad beraksara Hanacaraka sebagai rekaman peristiwa sejarah tanah Jawa."
+            }
+        ];
+
+        // Data Playlist Video Sejarah Jawa
+        const videoPlaylistData = [
+            {
+                title: "Jejak Kemegahan Candi Borobudur & Mataram Kuno",
+                duration: "03:45",
+                desc: "Eksplorasi arsitektur batu andesit dan relief cerita kehidupan masyarakat Jawa kuno pada masa Dinasti Syailendra di Jawa Tengah.",
+                src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+                poster: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                title: "Pesona Candi Prambanan & Legenda Roro Jonggrang",
+                duration: "04:12",
+                desc: "Menelusuri sejarah pembangunan kompleks candi Hindu terbesar di Jawa Tengah pada masa pemerintahan Rakai Pikatan.",
+                src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                poster: "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                title: "Alam Boyolali & Jalur Sejarah Solo Raya",
+                duration: "02:58",
+                desc: "Gambaran lanskap agraris Boyolali dan Nogosari yang berada di jalur perlintasan sejarah antara Semarang, Boyolali, dan Surakarta.",
+                src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                poster: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+            }
+        ];
+
+        // 2. Render Kartu Karya & Kajian Sejarah Jawa (Dengan Galeri Gambar Mini)
+        const projectsGrid = document.getElementById('projects-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const tagsHtml = project.tags.map(tag => 
+                    `<span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">${tag}</span>`
+                ).join('');
+
+                // Thumbnail strip galeri gambar pada kartu kajian
+                const galleryThumbsHtml = project.gallery.map((item, idx) => `
+                    <div class="relative h-16 rounded-lg overflow-hidden border ${idx === 0 ? 'border-amber-500/60' : 'border-slate-800'} bg-slate-950 group/thumb">
+                        <img src="${item.url}" alt="${item.caption}" loading="lazy" onerror="this.src='https://placehold.co/300x200/0f172a/fbbf24?text=Sejarah+Jawa'" class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-300">
+                    </div>
+                `).join('');
+
+                const card = document.createElement('article');
+                card.className = 'group rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-amber-500/50 overflow-hidden transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 shadow-xl';
+                card.onclick = () => openProjectModal(project);
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Gambar Utama Kajian -->
+                        <div class="relative overflow-hidden h-56 bg-slate-950">
+                            <img src="${project.image}" alt="${project.title}" loading="lazy" onerror="this.src='https://placehold.co/800x450/0f172a/fbbf24?text=Kajian+Sejarah+Jawa'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                            <div class="absolute top-3 left-3 flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-amber-500/30 text-xs font-mono text-amber-400">
+                                    ${project.categoryLabel}
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-images text-amber-400"></i> ${project.gallery.length} Foto
+                                </span>
+                            </div>
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <span class="text-xs font-mono text-amber-300/90">${project.era}</span>
+                            </div>
+                        </div>
+
+                        <!-- Galeri Gambar Pendukung di Kartu -->
+                        <div class="px-6 pt-4">
+                            <div class="grid grid-cols-3 gap-2">
+                                ${galleryThumbsHtml}
+                            </div>
+                        </div>
+
+                        <div class="p-6 pt-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors mb-2.5">
+                                ${project.title}
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                ${project.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0">
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            ${tagsHtml}
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-800/80 text-sm font-medium text-amber-400 group-hover:text-amber-300">
+                            <span>Buka Kajian & Galeri Foto</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-amber-600', 'text-white', 'shadow-lg', 'shadow-amber-600/20');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                });
+                btn.classList.add('active', 'bg-amber-600', 'text-white', 'shadow-lg', 'shadow-amber-600/20');
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // 3. Logika Modal Kajian Sejarah dengan Multi-Gambar Interaktif
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+
+        function setModalActiveImage(project, index) {
+            const item = project.gallery[index];
+            document.getElementById('modal-image').src = item.url;
+            document.getElementById('modal-image-caption').innerHTML = `
+                <i class="fa-solid fa-camera-retro text-amber-400"></i>
+                <span>${item.caption}</span>
+            `;
+            document.getElementById('modal-gallery-counter').textContent = `${index + 1} / ${project.gallery.length} Foto`;
+
+            const thumbButtons = document.querySelectorAll('.modal-thumb-btn');
+            thumbButtons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('ring-2', 'ring-amber-400', 'border-amber-400');
+                    btn.classList.remove('opacity-70');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-amber-400', 'border-amber-400');
+                    btn.classList.add('opacity-70');
+                }
+            });
+        }
+
+        function openProjectModal(project) {
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-era').textContent = project.era;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-problem').textContent = project.problem;
+            document.getElementById('modal-solution').textContent = project.solution;
+            document.getElementById('modal-impact').textContent = project.impact;
+            document.getElementById('modal-demo-link').href = project.demoUrl;
+
+            // Render Thumbnails Galeri di Modal
+            const thumbsContainer = document.getElementById('modal-thumbnails');
+            thumbsContainer.innerHTML = '';
+            project.gallery.forEach((item, index) => {
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className = 'modal-thumb-btn relative h-20 rounded-xl overflow-hidden border border-slate-700 bg-slate-950 transition-all hover:opacity-100 focus:outline-none';
+                thumbBtn.innerHTML = `<img src="${item.url}" alt="Thumbnail ${index + 1}" onerror="this.src='https://placehold.co/300x200/0f172a/fbbf24?text=Foto+${index + 1}'" class="w-full h-full object-cover">`;
+                thumbBtn.onclick = () => setModalActiveImage(project, index);
+                thumbsContainer.appendChild(thumbBtn);
+            });
+
+            setModalActiveImage(project, 0);
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = project.tags.map(t => 
+                `<span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-amber-300">${t}</span>`
+            ).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeProjectModal);
+        modalBackdrop.addEventListener('click', closeProjectModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('hidden')) closeProjectModal();
+                if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+            }
+        });
+
+        // 3B. Render Galeri Foto & Lightbox + Playlist Video
+        const photoGalleryGrid = document.getElementById('photo-gallery-grid');
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+        function renderPhotoGallery() {
+            if (!photoGalleryGrid) return;
+            photoGalleryGrid.innerHTML = '';
+            photoGalleryData.forEach(photo => {
+                const item = document.createElement('div');
+                item.className = 'group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/50 cursor-pointer shadow-lg';
+                item.onclick = () => openLightbox(photo);
+                item.innerHTML = `
+                    <div class="h-60 overflow-hidden bg-slate-950">
+                        <img src="${photo.url}" alt="${photo.title}" loading="lazy" onerror="this.src='https://placehold.co/800x500/0f172a/fbbf24?text=Sejarah+Jawa'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs font-mono text-amber-400">${photo.category}</span>
+                        <h4 class="text-base font-bold text-white mt-1 group-hover:text-amber-300 transition-colors">${photo.title}</h4>
+                        <p class="text-xs text-slate-400 mt-1 line-clamp-2">${photo.desc}</p>
+                    </div>
+                `;
+                photoGalleryGrid.appendChild(item);
+            });
+        }
+
+        function openLightbox(photo) {
+            document.getElementById('lightbox-img').src = photo.url;
+            document.getElementById('lightbox-title').textContent = photo.title;
+            document.getElementById('lightbox-desc').textContent = photo.desc;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+
+        if (closeLightboxBtn) {
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+        }
+
+        function renderVideoPlaylist() {
+            const playlistEl = document.getElementById('video-playlist');
+            const playerEl = document.getElementById('history-video-player');
+            const titleEl = document.getElementById('active-video-title');
+            const descEl = document.getElementById('active-video-desc');
+            if (!playlistEl) return;
+
+            playlistEl.innerHTML = '';
+            videoPlaylistData.forEach((vid, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${index === 0 ? 'bg-amber-500/15 border-amber-500/40' : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'}`;
+                btn.innerHTML = `
+                    <img src="${vid.poster}" alt="${vid.title}" class="w-20 h-14 rounded-lg object-cover flex-shrink-0 border border-slate-700">
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-mono text-amber-400 mb-0.5"><i class="fa-solid fa-play mr-1"></i>${vid.duration}</div>
+                        <div class="text-sm font-semibold text-white line-clamp-2">${vid.title}</div>
+                    </div>
+                `;
+                btn.onclick = () => {
+                    titleEl.textContent = vid.title;
+                    descEl.textContent = vid.desc;
+                    playerEl.poster = vid.poster;
+                    playerEl.src = vid.src;
+                    playerEl.play().catch(() => {});
+                    Array.from(playlistEl.children).forEach((child, idx) => {
+                        if (idx === index) {
+                            child.className = 'w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 bg-amber-500/15 border-amber-500/40';
+                        } else {
+                            child.className = 'w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 bg-slate-950/70 border-slate-800 hover:border-slate-700';
+                        }
+                    });
+                };
+                playlistEl.appendChild(btn);
+            });
+        }
+
+        // 4. Efek Typewriter pada Hero Section
+        const roles = ["Siswa SMA Wa Idza Sami'u", "Pegiat Sejarah Jawa", "Pelajar Asal Boyolali", "Penelusur Babad & Budaya"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter-text');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 90;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+
+        // 5. Navbar Scroll Effect & Mobile Menu Toggle
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('bg-slate-950/85', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-slate-950/85', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 6. Scroll Reveal Animation (IntersectionObserver)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 7. Validasi & Simulasi Pengiriman Formulir Kontak
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name');
+                const email = document.getElementById('email');
+                const subject = document.getElementById('subject');
+                const message = document.getElementById('message');
+
+                let isValid = true;
+
+                // Validasi Nama
+                if (name && name.value.trim().length < 2) {
+                    document.getElementById('error-name')?.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-name')?.classList.add('hidden');
+                }
+
+                // Validasi Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email && !emailRegex.test(email.value.trim())) {
+                    document.getElementById('error-email')?.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-email')?.classList.add('hidden');
+                }
+
+                // Validasi Subjek
+                if (subject && subject.value.trim().length === 0) {
+                    document.getElementById('error-subject')?.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-subject')?.classList.add('hidden');
+                }
+
+                // Validasi Pesan
+                if (message && message.value.trim().length < 10) {
+                    document.getElementById('error-message')?.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-message')?.classList.add('hidden');
+                }
+
+                if (isValid) {
+                    const submitBtn = document.getElementById('submit-btn');
+                    const originalContent = submitBtn ? submitBtn.innerHTML : '';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Mengirim...</span>';
+                    }
+
+                    setTimeout(() => {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalContent;
+                        }
+                        contactForm.reset();
+                        formSuccess?.classList.remove('hidden');
+                        showToast('Pesan Anda telah terkirim!');
+                        
+                        setTimeout(() => {
+                            formSuccess?.classList.add('hidden');
+                        }, 6000);
+                    }, 900);
+                }
+            });
+        }
+
+        // 8. Utilitas Salin Kode & Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function copyCodeSnippet() {
+            const codeText = document.getElementById('hero-code').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Arsip profil berhasil disalin!');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects('all');
+            renderPhotoGallery();
+            renderVideoPlaylist();
+            setTimeout(typeEffect, 800);
+        });
+    </script>
+</body>
+</html>
